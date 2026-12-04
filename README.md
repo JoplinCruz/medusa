@@ -133,7 +133,7 @@ O teste é classificado como **caixa-preta (*black-box*) quanto às credenciais 
 
 | Host | IP | Papel | Sistema operacional / observação |
 |---|---|---|---|
-| `bazzite.local` | `192.168.122.1` | Host do ambiente virtual / hipervisor | NIC virtual QEMU, endereço MAC `52:54:00:0A:D2:A0` |
+| `bazzite.local` | `192.168.122.1` | Host do ambiente virtual / hipervisor | NIC virtual QEMU, endereço MAC `00:00:00:00:00:00` |
 | Metasploitable 2 | `192.168.122.201` | Alvo | Ubuntu 8.04 base, serviços deliberadamente vulneráveis |
 | Kali Linux | `192.168.122.215` | Atacante | Distribuição Linux para testes de segurança, com Medusa, Nmap e ferramentas de RF |
 | `bazzite.local` | — | Host do ambiente | Aparece na varredura como terceiro host ativo; não é o alvo |
@@ -382,10 +382,10 @@ Saída registrada em `report/1.scan/searching.txt`:
 Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-01 12:12 -0500
 Nmap scan report for bazzite.local (192.168.122.1)
 Host is up (0.00014s latency).
-MAC Address: 52:54:00:0A:D2:A0 (QEMU virtual NIC)
+MAC Address: 00:00:00:00:00:00 (QEMU virtual NIC)
 Nmap scan report for 192.168.122.201
 Host is up (0.00076s latency).
-MAC Address: 52:54:00:E5:7D:32 (QEMU virtual NIC)
+MAC Address: 00:00:00:00:00:00 (QEMU virtual NIC)
 Nmap scan report for kali (192.168.122.215)
 Host is up.
 Nmap done: 256 IP addresses (3 hosts up) scanned in 2.41 seconds
