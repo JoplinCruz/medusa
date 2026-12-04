@@ -133,10 +133,10 @@ O teste é classificado como **caixa-preta (*black-box*) quanto às credenciais 
 
 | Host | IP | Papel | Sistema operacional / observação |
 |---|---|---|---|
-| `bazzite.local` | `192.168.122.1` | Host do ambiente virtual / hipervisor | NIC virtual QEMU, endereço MAC `00:00:00:00:00:00` |
+| `ubuntu.local` | `192.168.122.1` | Host do ambiente virtual / hipervisor | NIC virtual QEMU, endereço MAC `00:00:00:00:00:00` |
 | Metasploitable 2 | `192.168.122.201` | Alvo | Ubuntu 8.04 base, serviços deliberadamente vulneráveis |
 | Kali Linux | `192.168.122.215` | Atacante | Distribuição Linux para testes de segurança, com Medusa, Nmap e ferramentas de RF |
-| `bazzite.local` | — | Host do ambiente | Aparece na varredura como terceiro host ativo; não é o alvo |
+| `ubuntu.local` | — | Host do ambiente | Aparece na varredura como terceiro host ativo; não é o alvo |
 
 O segmento é `192.168.122.0/24`. A varredura inicial encontrou **3 hosts ativos** em 256 endereços: `192.168.122.1`, `192.168.122.201` e `192.168.122.215`. O endereço `192.168.122.201` é o alvo; `192.168.122.215` é o Kali; `192.168.122.1` é o host do ambiente.
 
@@ -149,7 +149,7 @@ O segmento é `192.168.122.0/24`. A varredura inicial encontrou **3 hosts ativos
                           |
         +-----------------+------------------+
         |                                    |
-[Host bazzite .1]                   [Alvo Metasploitable .201]
+[Host ubuntu .1]                   [Alvo Metasploitable .201]
    hipervisor                            Ubuntu 8.04
         |                                    |
 [Kali Linux .215] ---------------------> [FTP 21, SSH 22, HTTP 80,
@@ -206,7 +206,7 @@ Onde N é o tamanho do alfabeto e L o comprimento. Exemplos:
 | Caracteres impressos ASCII (letras, números, símbolos) | 95 | 6 | ~735 bilhões |
 | Caracteres impressos ASCII | 95 | 8 | ~6,6 quadrilhões |
 
-O material original citava “cerca de 50 bilhões” para seis caracteres com maiúsculas, minúsculas, números e símbolos. Esse número corresponde mais ao alfabeto alfanumérico (62), não ao conjunto estendido (95). A correção matemática é importante porque mostra que **cada caractere adicional multiplica o espaço pelo tamanho do alfabeto**: passar de 6 para 7 caracteres com 95 símbolos multiplica o custo por 95. O tempo de ataque também depende da taxa de tentativas do serviço; em um serviço remoto, latência e bloqueios reduzem muito o que é possível em um dia.
+O tempo de ataque depende da taxa de tentativas do serviço; em um serviço remoto, latência e bloqueios reduzem muito o que é possível em um dia.
 
 #### Ataque híbrido
 
@@ -233,8 +233,6 @@ O *credential stuffing* usa pares de usuário/senha **vazados** em breaches e os
 | Credential stuffing | Pares vazados | Explorar reutilização | Altíssima (volume) | Baixo/médio por conta | Padrões automatizados, dados de breach |
 
 ### 4.3 Protocolos, sessões e federação
-
-O material original mistura **protocolos de autenticação** com **modelos de sessão/estado** e **federação**. Eles são camadas diferentes e vale separar:
 
 **Protocolos/mecanismos de autenticação e autorização:**
 
@@ -380,7 +378,7 @@ Saída registrada em `report/1.scan/searching.txt`:
 
 ```text
 Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-01 12:12 -0500
-Nmap scan report for bazzite.local (192.168.122.1)
+Nmap scan report for ubuntu.local (192.168.122.1)
 Host is up (0.00014s latency).
 MAC Address: 00:00:00:00:00:00 (QEMU virtual NIC)
 Nmap scan report for 192.168.122.201
@@ -596,7 +594,7 @@ Ela combina senhas numéricas comuns, nomes de serviço/conta e uma senha corpor
 
 ![Criação/limpeza de wordlists no Kali](report/3.wordlists/screenshots/2026-12-01_12-52.png)
 
-**Como as listas foram criadas/limpas:** o material original mostra a criação de uma wordlist de senhas com base em listas do Kali e na adição dos nomes de usuário; também mostra a limpeza da lista de usuários do `enum4linux`. A prática recomendada é:
+A boa prática recomendada para criação de wordlist é:
 
 1. começar com uma lista pública/comum;
 2. adicionar nomes de usuário, nomes de empresa, anos, versões e variações conhecidas;
