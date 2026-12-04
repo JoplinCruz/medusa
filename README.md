@@ -337,7 +337,7 @@ A escolha da Medusa não é a única possível; ela foi usada porque o laborató
 | **WPScan** | Auditoria/ataque de instalações WordPress | Específico de WordPress; o alvo web era DVWA, não WordPress. |
 | **Patator** | Ferramenta muito personalizável, modular | Mais complexa de configurar; útil para protocolos/fluxos customizados. |
 
-**Ponto conceitual comum:** nenhuma dessas ferramentas “exploda” o serviço por si só. Elas testam credenciais (ou hashes, no caso offline). A eficácia depende do alvo, das listas, da taxa de tentativas e dos controles presentes. Isso vale para Medusa, Hydra, Ncrack, John etc.
+**Ponto conceitual comum:** nenhuma dessas ferramentas “explora” o serviço por si só. Elas testam credenciais (ou hashes, no caso offline). A eficácia depende do alvo, das listas, da taxa de tentativas e dos controles presentes. Isso vale para Medusa, Hydra, Ncrack, John etc.
 
 ---
 
@@ -693,7 +693,7 @@ E outra sessão com `msfadmin`/`msfadmin`, também com `230 Login successful`. A
 
 #### Interpretação
 
-- Três dos quatro acerts são “senha = usuário”; a quarta usa `10foot`, uma senha temática/fraca. A lista de senhas continha os nomes de usuário, o que explica os acerts.
+- Três dos quatro acertos são “senha = usuário”; a quarta usa `10foot`, uma senha temática/fraca. A lista de senhas continha os nomes de usuário, o que explica os acertos.
 - O FTP permite login anônimo (detectado pelo Nmap), o que é uma falha adicional: mesmo sem brute force, haveria acesso anônimo. O brute force, portanto, não é a única falha; ele comprova a fraqueza das credenciais válidas.
 - O vsftpd 2.3.4 é uma versão antiga e com vulnerabilidades conhecidas; o laboratório foca em credenciais, mas a versão é um risco separado.
 - Não foi possível, com as evidências, afirmar qual arquivo o usuário poderia acessar; a validação mostrou login bem-sucedido, não listagem/leitura de conteúdo. Em um teste real, o próximo passo seria avaliar permissões e dados (dentro do escopo).
@@ -777,7 +777,7 @@ A saída esperada/registrada é “login successful”. O parâmetro opcional `-
 #### Interpretação
 
 - O *spraying* funcionou porque a lista de senhas continha os próprios nomes de usuário (`msfadmin`, `user`) e porque não há limite de bloqueio de conta.
-- Os dois acerts ocorrem em 12:29:14 e 12:29:18, apenas 4 segundos de diferença. Isso é compatível com rodadas rápidas do laço, mas os logs consolidados não permitem determinar com certeza se os dois aceram na mesma rodada ou em rodadas consecutivas; o importante é que ambos foram encontrados com senhas iguais aos usuários.
+- Os dois acertos ocorrem em 12:29:14 e 12:29:18, apenas 4 segundos de diferença. Isso é compatível com rodadas rápidas do laço, mas os logs consolidados não permitem determinar com certeza se os dois aceram na mesma rodada ou em rodadas consecutivas; o importante é que ambos foram encontrados com senhas iguais aos usuários.
 - A mensagem `ADMIN$ - Access Allowed` é um achado de configuração/permissões, não apenas de senha. Combinada com o share `tmp` acessível e a política mínima de 5 caracteres, ela descreve um ambiente com autenticação fraca e controle de acesso frouxo.
 - O SMB usa NTLM/SMBv1 legado; a assinatura de mensagem está desabilitada (ver `enum-02`). Isso aumenta o risco de manipulação/cego e é uma falha independente do brute force.
 
@@ -850,7 +850,7 @@ O material registra dois aprendizados importantes:
 1. **Tentativa comparativa com Hydra.** Antes de migrar para o Medusa, um teste com Hydra usando `http-post-form` contra `/dvwa/login.php` e o sinal `Login failed` foi executado. A captura (`2026-12-01_19-39.png`) mostra a mensagem “ataque bem sucedido”; o print não expõe o par credenciado. A credencial efetivamente confirmada depois, no Medusa e no acesso à área restrita, foi `admin`/`password`. Isso ilustra que a vulnerabilidade não é exclusiva da Medusa e que o sinal de resposta precisa ser correto.
 2. **Erros 301/381 e ajuste de parâmetros.** A primeira execução do Medusa no formulário gerou erros como “error code 301” e “error code 381”, indicando problemas de resposta/redirecionamento ou de configuração do formulário/cookie. O ajuste incluiu o caminho exato, o nível `security=low` (minúsculas, coerente com o cookie), um novo `PHPSESSID` e a confirmação do sinal de negativa. A execução correta produziu o acerto.
 
-> **Nota sobre o cookie:** o `PHPSESSID` é um segredo de sessão. Em um relatório real, mascarize o valor. Aqui ele é mantido por ser evidência do teste, mas não deve ser copiado para ambientes reais. Além disso, fixar um cookie pode funcionar apenas se o aplicativo não renovar a sessão a cada tentativa; é uma limitação do cenário DVWA low.
+> **Nota sobre o cookie:** o `PHPSESSID` é um segredo de sessão. Em um relatório real, mascare o valor. Aqui ele é mantido por ser evidência do teste, mas não deve ser copiado para ambientes reais. Além disso, fixar um cookie pode funcionar apenas se o aplicativo não renovar a sessão a cada tentativa; é uma limitação do cenário DVWA low.
 
 #### Resultado
 
@@ -1234,24 +1234,6 @@ A conclusão prática para defensores: **as senhas continuam sendo o elo fraco q
 - **Analista defensivo:** use os achados (seção 11) e as mitigações (seção 12) para montar controles e detecção.
 - **Apresentador:** use a tabela de resultados (seção 10) e a comparação (9.4) como roteiro; mantenha as evidências anexas.
 - **Auditor:** trate o documento como informação confidencial; masque credenciais em versões distribuídas; verifique escopo/autorização antes de qualquer repetição.
-
-### Apêndice G — Correções e melhorias aplicadas
-
-| Item | Antes | Depois / correção |
-|---|---|---|
-| Duplicação | “uma uma lista” | Removida |
-| Ortografia | “Aataque”, “setença”, “computacionam”, “tantativas”, “poelos”, “vela”, “obrogatoriamente”, “mínino”, “CONSLUSÃO”, “prercisa”, “genrenciam” | Corrigidos |
-| Hydra GPU | “utiliza a gpu” | Removido: Hydra não usa GPU; paralelismo é por processos/threads |
-| Medusa protocolos | Lista com “rtp” e “telnet” duplicado | Lista ajustada aos módulos reais (`ftp`, `smbnt`, `web-form`, etc.) |
-| Espaço de senha | “50 bilhões” para 6 caracteres com símbolos | Corrigido: ~56,8 bilhões (62) ou ~735 bilhões (95) |
-| Permutação | Usada como sinônimo sem nuance | Explicada como força bruta pura com repetição |
-| Password spraying | “impedir que o IP seja bloqueado” | Corrigido: foco em evitar bloqueio por conta; IP também importa |
-| Sessão/federação | Misturados com “protocolos de autenticação” | Separados em mecanismos, estado e federação |
-| “Crackeado” | Uso coloquial | “Recuperado por tentativa online”; diferença para quebra offline |
-| Placeholders | “Nessa etapa…”, “Nessa fase…”, “Diante das vulnerabilidades…” | Substituídos por conteúdo técnico completo |
-| Severidade | Tabela de achados ausente | Adicionada em 9.6 (F-01 a F-06), com escala, confiança e mitigação |
-| IP | `.281` em algumas capturas | Padronizado `.201`, com nota de inconsistência |
-| Extensões | `.1st` em algumas capturas | Padronizado `.lst`, com nota de tipografia/OCR |
 
 ---
 
